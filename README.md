@@ -7,8 +7,8 @@ Ich rede von Design-Patterns und davon, wie ich gelernt habe, sie in T-SQL und C
 
 ## Allgemein
 
-- [IsActive-Flag](IsActive/README.md)
-- [Predecessor und IsActive](Predecessor-and-IsActive/README.md)
+- [IstAktiv-Flag](IsActive/README.md)
+- [Vorgaenger und IstAktiv](Predecessor-and-IsActive/README.md)
 
 ## Daten
 

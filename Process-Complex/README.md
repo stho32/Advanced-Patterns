@@ -8,48 +8,48 @@ Ein Prozess, der einen Baum möglicher Schritte und/oder Schleifen irgendeiner A
 /*
   Jeder Eintrag in dieser Tabelle steht für einen Prozess, der läuft oder abgeschlossen ist.
 */
-CREATE TABLE HaveComplexLunchProcess (
+CREATE TABLE KomplexesMittagessenProzess (
   Id INT NOT NULL PRIMARY KEY IDENTITY,
   ...
   Gemeinsame Daten, die im Prozess geteilt werden, aber nur einmal vorhanden sind
   ...
-  CurrentState ... 
-  IsCompleted ...
+  AktuellerZustand ... 
+  IstAbgeschlossen ...
   ...
-  IsActive BIT NOT NULL DEFAULT 1
+  IstAktiv BIT NOT NULL DEFAULT 1
 )
 
 /*
   Das ist eine Tabelle, die als Aufzählungstabelle beginnt, aber wachsen kann,
   und die möglichen Zustände des Workflows beschreibt.
 */
-CREATE TABLE HaveComplexLunchProcessState (
+CREATE TABLE KomplexesMittagessenProzessZustand (
   Id INT NOT NULL PRIMARY KEY IDENTITY,
   ...
-  IsActive BIT NOT NULL DEFAULT 1
+  IstAktiv BIT NOT NULL DEFAULT 1
 )
 
 /* Eine weitere optionale Tabelle, die einen Zustand referenziert
    und beschreibt, wohin du von dort aus gehen kannst...
 */
-CREATE TABLE HaveComplexLunchProcessStateOption (
+CREATE TABLE KomplexesMittagessenProzessZustandOption (
   Id INT NOT NULL PRIMARY KEY IDENTITY,
   ...
-  IsActive BIT NOT NULL DEFAULT 1
+  IstAktiv BIT NOT NULL DEFAULT 1
 )
 
 /*
   Das ist eine optionale Tabelle, in der du Informationen sammeln kannst,
   während der Prozess läuft.
 */
-CREATE TABLE HaveComplexLunchProcessContext (
+CREATE TABLE KomplexesMittagessenProzessKontext (
   Id INT NOT NULL PRIMARY KEY IDENTITY,
-  Process INT NOT NULL REFERENCES HaveComplexLunchProcess(Id),
+  Prozess INT NOT NULL REFERENCES KomplexesMittagessenProzess(Id),
   ...
   [Name] VARCHAR(200) NOT NULL DEFAULT '',
-  Value VARCHAR(200) NOT NULL DEFAULT '',
+  Wert VARCHAR(200) NOT NULL DEFAULT '',
   ...
-  IsActive BIT NOT NULL DEFAULT 1
+  IstAktiv BIT NOT NULL DEFAULT 1
 )
 
 /*
@@ -59,14 +59,14 @@ CREATE TABLE HaveComplexLunchProcessContext (
   musst, kann es sein, dass du Daten auf eine Weise ändern musst, die nicht gelingt,
   wenn sie an einen Schritt in deinem Log gebunden sind...
 */
-CREATE TABLE HaveComplexLunchProcessLog (
+CREATE TABLE KomplexesMittagessenProzessProtokoll (
   Id INT NOT NULL PRIMARY KEY IDENTITY,
-  Process INT NOT NULL REFERENCES HaveComplexLunchProcess(Id),
-  Timestamp DATETIME NOT NULL DEFAULT GETDATE(),
+  Prozess INT NOT NULL REFERENCES KomplexesMittagessenProzess(Id),
+  Zeitstempel DATETIME NOT NULL DEFAULT GETDATE(),
   
   ...Zusätzliche Daten...
   
-  StepPerformedBy INT NOT NULL REFERENCE ...,
-  IsActive BIT NOT NULL DEFAULT 1
+  SchrittAusgefuehrtVon INT NOT NULL REFERENCE ...,
+  IstAktiv BIT NOT NULL DEFAULT 1
 )
 ```

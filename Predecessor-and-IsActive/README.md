@@ -1,20 +1,20 @@
-# Predecessor und IsActive (auch „nie aktualisieren, nur speichern“)
+# Vorgaenger und IstAktiv (auch „nie aktualisieren, nur speichern“)
 
 Mit diesem Pattern hast du immer eine Revisionshistorie der Entität.
 
 ## Tabellenstruktur
 
 ```sql
-CREATE TABLE Entity (
+CREATE TABLE Entitaet (
   Id INT NOT NULL PRIMARY KEY IDENTITY,
-  Timestamp DATETIME NOT NULL DEFAULT GETDATE(),
+  Zeitstempel DATETIME NOT NULL DEFAULT GETDATE(),
   ...
-  Predecessor INT NOT NULL REFERENCES Entity(Id),
-  IsActive BIT NOT NULL DEFAULT 1
+  Vorgaenger INT NOT NULL REFERENCES Entitaet(Id),
+  IstAktiv BIT NOT NULL DEFAULT 1
 )
 ```
 
-Beim Speichern setzt du den Predecessor auf den Datensatz der letzten Version und das IsActive-Flag der letzten Version auf 0.
+Beim Speichern setzt du den Vorgaenger auf den Datensatz der letzten Version und das IstAktiv-Flag der letzten Version auf 0.
 So hast du immer eine saubere Liste von allem, was „jetzt gilt“.
 
 Wenn du einen Zeitstempel und vielleicht eine Referenz auf den Mitarbeiter hinzufügst, der den Datensatz in die Datenbank geschrieben hat, hast du eine vollständige Historie darüber,

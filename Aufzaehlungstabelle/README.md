@@ -10,20 +10,20 @@ So bist du frei, die zusätzlichen Eigenschaften hinzuzufügen.
 ## Basis-Tabellenstruktur
 
 ```sql
-CREATE TABLE State (
+CREATE TABLE Zustand (
   Id INT NOT NULL PRIMARY KEY IDENTITY,
   [Name] VARCHAR(200) NOT NULL,
-  Order INT NOT NULL DEFAULT 0,
-  IsActive BIT
+  Reihenfolge INT NOT NULL DEFAULT 0,
+  IstAktiv BIT
 )
 ```
 
 ## Verwendungsbeispiel aus einer Entitätstabelle
 
 ```sql
-CREATE TABLE SomeEntity (
+CREATE TABLE EineEntitaet (
   ...
-  State INT NOT NULL REFERENCES State(Id),
+  Zustand INT NOT NULL REFERENCES Zustand(Id),
   ...
 )
 ```

@@ -9,10 +9,10 @@ CREATE TABLE Team (
   Id INT NOT NULL PRIMARY KEY IDENTITY,
   
   [Name] VARCHAR(200) NOT NULL,
-  ValidFrom DATETIME NOT NULL,
-  ValidUntil DATETIME,
+  GueltigVon DATETIME NOT NULL,
+  GueltigBis DATETIME,
   
-  IsActive BIT NOT NULL DEFAULT 1
+  IstAktiv BIT NOT NULL DEFAULT 1
 )
 ```
 
@@ -21,8 +21,8 @@ CREATE TABLE Team (
 Verwende eine Tabellenwertfunktion wie diese:
 
 ```sql
-CREATE FUNCTION dbo.TeamsAtPointInTime(@PointInTime DATETIME)
-RETURNS @Result TABLE (
+CREATE FUNCTION dbo.TeamsZumZeitpunkt(@Zeitpunkt DATETIME)
+RETURNS @Ergebnis TABLE (
   ... alle Spalten der Tabelle, aber durchgehend mit erlaubtem NULL ...
   Id INT,
   [Name] VARCHAR(200),
@@ -33,18 +33,18 @@ BEGIN
   /*
     Das ist eine Liste der aktiven Teams zu einem bestimmten Zeitpunkt
   */
-  SELECT Id, Name, ValidFrom, ValidUntil, IsActive
+  SELECT Id, Name, GueltigVon, GueltigBis, IstAktiv
     FROM Team
-   WHERE IsActive = 1
-     AND @PointInTime BETWEEN ValidFrom AND ISNULL(ValidUntil, @PointInTime)
+   WHERE IstAktiv = 1
+     AND @Zeitpunkt BETWEEN GueltigVon AND ISNULL(GueltigBis, @Zeitpunkt)
 
   RETURN
 END
 ```
 
-- Teams, die „inaktiv“ sind (IsActive = 0), werden nicht aufgelistet. Sie sind „gelöscht“ und damit unsichtbar.
+- Teams, die „inaktiv“ sind (IstAktiv = 0), werden nicht aufgelistet. Sie sind „gelöscht“ und damit unsichtbar.
 - Teams, die noch nicht existieren, werden nicht aufgelistet.
-- Teams ohne Wert in ValidUntil werden ab „ValidFrom“ immer aufgelistet.
-- Teams mit gesetztem ValidUntil werden nur aufgelistet, bis der Zeitpunkt nach diesem Wert liegt.
+- Teams ohne Wert in GueltigBis werden ab „GueltigVon“ immer aufgelistet.
+- Teams mit gesetztem GueltigBis werden nur aufgelistet, bis der Zeitpunkt nach diesem Wert liegt.
 
 

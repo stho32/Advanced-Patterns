@@ -1,6 +1,6 @@
-# IsActive-Pattern
+# IstAktiv-Pattern
 
-Statt Einträge in Tabellen zu löschen, füge ein Flag namens „IsActive“ hinzu.
+Statt Einträge in Tabellen zu löschen, füge ein Flag namens „IstAktiv“ hinzu.
 
 In allen Abfragen, die „aktuell bleiben“ müssen, prüfst du einfach, dass nur aktive Werte angezeigt werden.
 

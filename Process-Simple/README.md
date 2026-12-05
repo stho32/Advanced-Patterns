@@ -7,22 +7,22 @@ Felder, die mit zusätzlichen Informationen gefüllt werden müssen, kommen einf
 ## SQL-Basisstruktur
 
 ```sql
-CREATE TABLE HaveLunch (
+CREATE TABLE Mittagessen (
   Id INT NOT NULL PRIMARY KEY IDENTITY,
-  ProcessStarted DATETIME NOT NULL DEFAULT GETDATE(),
-  EmployeeHavingLunch INT NOT NULL REFERENCES ...,
+  ProzessGestartet DATETIME NOT NULL DEFAULT GETDATE(),
+  EssenderMitarbeiter INT NOT NULL REFERENCES ...,
   
-  RestaurantIsChosen DATETIME,
-  RestaurantIsChosenBy INT REFERENCES ...,
+  RestaurantGewaehlt DATETIME,
+  RestaurantGewaehltVon INT REFERENCES ...,
   Restaurant INT REFERENCES ...,
   
-  FoodIsChosen DATETIME,
-  FoodIsChosenBy INT REFERENCES ...,
-  Food VARCHAR(MAX),
+  EssenGewaehlt DATETIME,
+  EssenGewaehltVon INT REFERENCES ...,
+  Essen VARCHAR(MAX),
   
   ...
   
-  IsActive BIT NOT NULL DEFAULT 1
+  IstAktiv BIT NOT NULL DEFAULT 1
 )
 ```
 
@@ -35,7 +35,7 @@ Der aktuelle Zustand ist der, dessen DATETIME-Zeitstempel NULL ist.
 ### Wann ist der Prozess abgeschlossen?
 
 Wenn alle Zustände Zeitstempel haben, die nicht NULL sind.
-Um es ausdrücklich zu machen, kannst du ein „isComplete“-Flag hinzufügen.
+Um es ausdrücklich zu machen, kannst du ein „IstAbgeschlossen“-Flag hinzufügen.
 
 ### Kann ich den Zustand auf etwas anderes zurücksetzen?
 

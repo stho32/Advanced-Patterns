@@ -7,14 +7,14 @@ Normalerweise brauchst du eine Tabelle und eine Benutzeroberfläche. Du willst w
 ## Basis-Tabellenstruktur
 
 ```sql
-CREATE TABLE Apple (
+CREATE TABLE Apfel (
   Id INT NOT NULL PRIMARY KEY IDENTITY,
-  RecordedAt DATETIME NOT NULL DEFAULT GETDATE(),
-  RecordedBy INT NOT NULL REFERENCES ...,
-  LastChangedAt DATETIME NOT NULL DEFAULT GETDATE(),
-  LastChangedBy INT NOT NULL REFERENCES ...,
+  ErfasstAm DATETIME NOT NULL DEFAULT GETDATE(),
+  ErfasstVon INT NOT NULL REFERENCES ...,
+  ZuletztGeaendertAm DATETIME NOT NULL DEFAULT GETDATE(),
+  ZuletztGeaendertVon INT NOT NULL REFERENCES ...,
   ...
-  IsActive BIT NOT NULL DEFAULT 1
+  IstAktiv BIT NOT NULL DEFAULT 1
 )
 ```
 
@@ -38,46 +38,46 @@ Das ist geradlinig, und du siehst leicht, was du tust.
 ## Beispiel
 
 ```sql
-CREATE TABLE Car (
+CREATE TABLE Auto (
   Id INT NOT NULL PRIMARY KEY IDENTITY,
-  RecordedAt DATETIME NOT NULL DEFAULT GETDATE(),
-  RecordedBy INT NOT NULL REFERENCES Employee(Id),
-  LastChangedAt DATETIME NOT NULL DEFAULT GETDATE(),
-  LastChangedBy INT NOT NULL REFERENCES Employee(Id),
+  ErfasstAm DATETIME NOT NULL DEFAULT GETDATE(),
+  ErfasstVon INT NOT NULL REFERENCES Mitarbeiter(Id),
+  ZuletztGeaendertAm DATETIME NOT NULL DEFAULT GETDATE(),
+  ZuletztGeaendertVon INT NOT NULL REFERENCES Mitarbeiter(Id),
   
-  Sign VARCHAR(200) NOT NULL,
-  Description VARCHAR(MAX) NOT NULL DEFAULT '',
-  GivenToEmployee INT REFERENCES Employee(Id),
+  Kennzeichen VARCHAR(200) NOT NULL,
+  Beschreibung VARCHAR(MAX) NOT NULL DEFAULT '',
+  UeberlassenAnMitarbeiter INT REFERENCES Mitarbeiter(Id),
   
-  IsActive BIT NOT NULL DEFAULT 1
+  IstAktiv BIT NOT NULL DEFAULT 1
 )
 ```
 
 ```csharp
-public interface ICar {
+public interface IAuto {
   int Id { get; }
-  DateTime RecordedAt { get; }
-  int RecordedBy { get; }
-  DateTime LastChangedAt { get; }
-  int LastChangedBy { get; }
-  string Sign { get; }
-  string Description { get; }
-  int GivenToEmployee { get; }
-  bool IsActive { get; }
+  DateTime ErfasstAm { get; }
+  int ErfasstVon { get; }
+  DateTime ZuletztGeaendertAm { get; }
+  int ZuletztGeaendertVon { get; }
+  string Kennzeichen { get; }
+  string Beschreibung { get; }
+  int UeberlassenAnMitarbeiter { get; }
+  bool IstAktiv { get; }
 }
 
-public class Car : ICar {
+public class Auto : IAuto {
   ...
   ctorp
 }
 
-public interface ICarRepository {
-  ICar[] GetList();
-  ICar GetBySign(string sign);
-  void Save(ICar car);
+public interface IAutoRepository {
+  IAuto[] HoleListe();
+  IAuto HoleNachKennzeichen(string kennzeichen);
+  void Speichere(IAuto auto);
 }
 
-public class CarRepository : ICarRepository {
+public class AutoRepository : IAutoRepository {
   ...
 }
 
