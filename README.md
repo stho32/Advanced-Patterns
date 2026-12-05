@@ -7,25 +7,25 @@ Ich rede von Design-Patterns und davon, wie ich gelernt habe, sie in T-SQL und C
 
 ## Allgemein
 
-- [IsActive-Flag](IsActive.md)
-- [Predecessor und IsActive](Predecessor-and-IsActive.md)
+- [IsActive-Flag](IsActive/README.md)
+- [Predecessor und IsActive](Predecessor-and-IsActive/README.md)
 
 ## Daten
 
-- [Entität](Entity.md)
-- [Enumeration](Enumeration.md)
-- [Referenztabelle](Reference-Table.md)
+- [Entität](Entity/README.md)
+- [Enumeration](Enumeration/README.md)
+- [Referenztabelle](Reference-Table/README.md)
 
 ## Spezielle Daten
 
-- [Entitäten, die einander in/um ihren Gültigkeitszeitraum ablösen](Entity-with-validity-period-one-active.md)
-- [Entitäten mit Gültigkeitszeitraum, die parallel existieren können](Entity-with-validity-period-that-can-exist-in-parallel.md)
+- [Entitäten, die einander in/um ihren Gültigkeitszeitraum ablösen](Entity-with-validity-period-one-active/README.md)
+- [Entitäten mit Gültigkeitszeitraum, die parallel existieren können](Entity-with-validity-period-that-can-exist-in-parallel/README.md)
 
 ## Prozesse abbilden
 
-- [Einfacher linearer Prozess](Process-Simple.md)
-- [Flexibler/komplexer Prozess](Process-Complex.md)
-- [Flexibler/komplexer Prozess mit Versionierung](Process-Complex-Versioned.md)
+- [Einfacher linearer Prozess](Process-Simple/README.md)
+- [Flexibler/komplexer Prozess](Process-Complex/README.md)
+- [Flexibler/komplexer Prozess mit Versionierung](Process-Complex-Versioned/README.md)
 
 
 ## App-Architekturen
