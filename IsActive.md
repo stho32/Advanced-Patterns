@@ -1,9 +1,9 @@
-# IsActive Pattern
+# IsActive-Pattern
 
-Instead of deleting items in tables add a flag that is called "IsActive". 
+Statt Einträge in Tabellen zu löschen, füge ein Flag namens „IsActive“ hinzu.
 
-In all queries that you use that you need to "keep up to date", just check that you only show active values. 
+In allen Abfragen, die „aktuell bleiben“ müssen, prüfst du einfach, dass nur aktive Werte angezeigt werden.
 
-Advantages:
-- If you "delete" the wrong value you can easily reactivate it without affecting anything else.
-- You have the possibility to access/show "old" values if you referenced them.
+Vorteile:
+- Wenn du den falschen Wert „löschst“, kannst du ihn leicht reaktivieren, ohne irgendetwas anderes zu beeinflussen.
+- Du kannst auf „alte“ Werte zugreifen bzw. sie anzeigen, wenn du sie referenziert hast.

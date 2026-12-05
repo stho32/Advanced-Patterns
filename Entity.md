@@ -1,10 +1,10 @@
-# Entity
+# Entität
 
-An entity is a table that holds some data. 
+Eine Entität ist eine Tabelle, die Daten enthält.
 
-Normally you will need a table and some user interface. You will want to know who saved what and when and at least who changed "it" last.
+Normalerweise brauchst du eine Tabelle und eine Benutzeroberfläche. Du willst wissen, wer was wann gespeichert hat und zumindest, wer „es“ zuletzt geändert hat.
 
-## base table structure
+## Basis-Tabellenstruktur
 
 ```sql
 CREATE TABLE Apple (
@@ -18,24 +18,24 @@ CREATE TABLE Apple (
 )
 ```
 
-Please note: 
-- the tables name is singular
+Bitte beachten:
+- der Name der Tabelle steht im Singular
 
-## implementing in c#
+## Umsetzung in C#
 
-- interface for the entity that is read only
-- poco-class with parameterized constructor
-- an interface for the repository
-- an repository that uses the poco class internally but only returns and/or uses the interface representation of the entity
+- ein schreibgeschütztes Interface für die Entität
+- eine POCO-Klasse mit parametrisiertem Konstruktor
+- ein Interface für das Repository
+- ein Repository, das intern die POCO-Klasse verwendet, aber nur die Interface-Darstellung der Entität zurückgibt und/oder verwendet
 
-Using the interface, the hidden poco and returning only arrays you implement immutability, which is most of the time a good thing considering the 
-mess that is usually following mutability. You can effectivly control every usage of the data this way and the compiler will help you with every
-change you make.
+Mit dem Interface, dem versteckten POCO und der Rückgabe ausschließlich von Arrays setzt du Unveränderlichkeit um, was meistens eine gute Sache ist, wenn man das
+Durcheinander bedenkt, das Veränderlichkeit üblicherweise nach sich zieht. Du kannst so jede Verwendung der Daten wirksam kontrollieren, und der Compiler hilft dir bei jeder
+Änderung, die du machst.
 
-The interfaces will also allow you to implement tests more efficiently. Instead of using mock frameworks simply use your interfaces to implement mocks.
-That is straight forward and you can easily see what you do.
+Die Interfaces erlauben dir außerdem, Tests effizienter umzusetzen. Statt Mock-Frameworks zu verwenden, implementierst du die Mocks einfach über deine Interfaces.
+Das ist geradlinig, und du siehst leicht, was du tust.
 
-## example
+## Beispiel
 
 ```sql
 CREATE TABLE Car (

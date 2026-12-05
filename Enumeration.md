@@ -1,13 +1,13 @@
 # Enumeration
 
-An enumeration is a specialised entity that represents a list of states or values of which one can selected per referencing entity or reference table.
+Eine Enumeration ist eine spezialisierte Entität, die eine Liste von Zuständen oder Werten darstellt, von denen je referenzierender Entität oder Referenztabelle einer ausgewählt werden kann.
 
-By using a separate table instead of flags within an entity you say clearly: This is a selection, you choose *one* value.
-Another thing is that with time people might come around and add properties, for example they might say that certain states might be represented by an image. 
-Or that one of the values is a default. That they should occur in a special order, have a different value, color or whatever.
-This way you are free to add the additional properties. 
+Indem du eine eigene Tabelle statt Flags innerhalb einer Entität verwendest, sagst du klar: Das ist eine Auswahl, du wählst *einen* Wert.
+Hinzu kommt, dass mit der Zeit Leute vorbeikommen und Eigenschaften ergänzen wollen, zum Beispiel, dass bestimmte Zustände durch ein Bild dargestellt werden.
+Oder dass einer der Werte ein Default ist. Dass sie in einer bestimmten Reihenfolge erscheinen, einen anderen Wert, eine Farbe oder was auch immer haben sollen.
+So bist du frei, die zusätzlichen Eigenschaften hinzuzufügen.
 
-## base table structure
+## Basis-Tabellenstruktur
 
 ```sql
 CREATE TABLE State (
@@ -18,7 +18,7 @@ CREATE TABLE State (
 )
 ```
 
-## Usage example from an entity table
+## Verwendungsbeispiel aus einer Entitätstabelle
 
 ```sql
 CREATE TABLE SomeEntity (
@@ -28,11 +28,11 @@ CREATE TABLE SomeEntity (
 )
 ```
 
-## Representation in C#
+## Darstellung in C#
 
-From C# you use this as if it was a list. Do not use `enum` because they force you to change the code when the content of the table changes. 
-Do not reference special values, like ID's for certain states, in your code. 
-Instead add flags to the base table structure and use them e.g. to define the "default location for usage in statistics when nothing else is given".
+Von C# aus verwendest du das, als wäre es eine Liste. Verwende kein `enum`, denn es zwingt dich, den Code zu ändern, wenn sich der Inhalt der Tabelle ändert.
+Referenziere in deinem Code keine besonderen Werte wie die IDs bestimmter Zustände.
+Füge stattdessen Flags zur Basis-Tabellenstruktur hinzu und verwende sie, z. B. um den „Default-Standort für Statistiken, wenn nichts anderes angegeben ist“ festzulegen.
 
-Use repository, interface, poco-entity .
+Verwende Repository, Interface, POCO-Entität.
 

@@ -1,17 +1,17 @@
-# Flexible/Complex process
+# Flexibler/komplexer Prozess
 
-A process that contains a tree of possible steps and / or loops of some kind. It might as well be endless. 
+Ein Prozess, der einen Baum möglicher Schritte und/oder Schleifen irgendeiner Art enthält. Er kann auch endlos sein.
 
-## base sql structure
+## SQL-Basisstruktur
 
 ```sql
 /*
-  Each entry in this table represents one process that is running or completed.
+  Jeder Eintrag in dieser Tabelle steht für einen Prozess, der läuft oder abgeschlossen ist.
 */
 CREATE TABLE HaveComplexLunchProcess (
   Id INT NOT NULL PRIMARY KEY IDENTITY,
   ...
-  Common data that is shared within the process but is only available once
+  Gemeinsame Daten, die im Prozess geteilt werden, aber nur einmal vorhanden sind
   ...
   CurrentState ... 
   IsCompleted ...
@@ -20,8 +20,8 @@ CREATE TABLE HaveComplexLunchProcess (
 )
 
 /*
-  This is a table that starts as an enumeration but might grow
-  describing the possible states of the workflow.
+  Das ist eine Tabelle, die als Enumeration beginnt, aber wachsen kann,
+  und die möglichen Zustände des Workflows beschreibt.
 */
 CREATE TABLE HaveComplexLunchProcessState (
   Id INT NOT NULL PRIMARY KEY IDENTITY,
@@ -29,8 +29,8 @@ CREATE TABLE HaveComplexLunchProcessState (
   IsActive BIT NOT NULL DEFAULT 1
 )
 
-/* Another optional table that will reference a state
-   and describe where you can go from there...
+/* Eine weitere optionale Tabelle, die einen Zustand referenziert
+   und beschreibt, wohin du von dort aus gehen kannst...
 */
 CREATE TABLE HaveComplexLunchProcessStateOption (
   Id INT NOT NULL PRIMARY KEY IDENTITY,
@@ -39,8 +39,8 @@ CREATE TABLE HaveComplexLunchProcessStateOption (
 )
 
 /*
-  This is an optional table in which you might collect information while 
-  the process is running along.
+  Das ist eine optionale Tabelle, in der du Informationen sammeln kannst,
+  während der Prozess läuft.
 */
 CREATE TABLE HaveComplexLunchProcessContext (
   Id INT NOT NULL PRIMARY KEY IDENTITY,
@@ -53,21 +53,20 @@ CREATE TABLE HaveComplexLunchProcessContext (
 )
 
 /*
-  This is the log table that logs every step along the way and might as well
-  collect some data. Anyways, you should not collect to much data here because 
-  when you need to manipulate a running process because of strange business
-  issues you might need to change data in a way that you cannot accomplish when
-  you need it bound to a step in your log...
+  Das ist die Log-Tabelle, die jeden Schritt auf dem Weg protokolliert und dabei auch
+  einige Daten sammeln kann. Du solltest hier allerdings nicht zu viele Daten sammeln, denn
+  wenn du einen laufenden Prozess wegen seltsamer fachlicher Probleme manipulieren
+  musst, kann es sein, dass du Daten auf eine Weise ändern musst, die nicht gelingt,
+  wenn sie an einen Schritt in deinem Log gebunden sind...
 */
 CREATE TABLE HaveComplexLunchProcessLog (
   Id INT NOT NULL PRIMARY KEY IDENTITY,
   Process INT NOT NULL REFERENCES HaveComplexLunchProcess(Id),
   Timestamp DATETIME NOT NULL DEFAULT GETDATE(),
   
-  ...Additional data...
+  ...Zusätzliche Daten...
   
   StepPerformedBy INT NOT NULL REFERENCE ...,
   IsActive BIT NOT NULL DEFAULT 1
 )
 ```
-

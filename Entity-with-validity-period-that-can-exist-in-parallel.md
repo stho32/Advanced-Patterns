@@ -1,8 +1,8 @@
-# Entity with validity period that can exist in parallel
+# Entität mit Gültigkeitszeitraum, die parallel existieren kann
 
-Examples : Teams, Documents
+Beispiele: Teams, Dokumente
 
-## base table structure
+## Basis-Tabellenstruktur
 
 ```sql
 CREATE TABLE Team (
@@ -16,14 +16,14 @@ CREATE TABLE Team (
 )
 ```
 
-## t-sql: which elements are active "at the given moment"
+## T-SQL: Welche Elemente sind „zum gegebenen Zeitpunkt“ aktiv
 
-Use a table valued function like so:
+Verwende eine Tabellenwertfunktion wie diese:
 
 ```sql
 CREATE FUNCTION dbo.TeamsAtPointInTime(@PointInTime DATETIME)
 RETURNS @Result TABLE (
-  ... all the columns of the table but allowing NULL all the time ...
+  ... alle Spalten der Tabelle, aber durchgehend mit erlaubtem NULL ...
   Id INT,
   [Name] VARCHAR(200),
   ...
@@ -31,7 +31,7 @@ RETURNS @Result TABLE (
 AS
 BEGIN
   /*
-    This is a list of active teams at a certain point in time
+    Das ist eine Liste der aktiven Teams zu einem bestimmten Zeitpunkt
   */
   SELECT Id, Name, ValidFrom, ValidUntil, IsActive
     FROM Team
@@ -42,9 +42,9 @@ BEGIN
 END
 ```
 
-- Teams that are "inactive" (IsActive = 0) will not be listed. They are "deleted" and thus invisible.
-- Teams that are not existing yet are not listed.
-- Teams that do not have a value in ValidUntil are always listed after "ValidFrom"
-- Teams that have a ValidUntil DateTime set are only listed until the point in time lies after the value.
+- Teams, die „inaktiv“ sind (IsActive = 0), werden nicht aufgelistet. Sie sind „gelöscht“ und damit unsichtbar.
+- Teams, die noch nicht existieren, werden nicht aufgelistet.
+- Teams ohne Wert in ValidUntil werden ab „ValidFrom“ immer aufgelistet.
+- Teams mit gesetztem ValidUntil werden nur aufgelistet, bis der Zeitpunkt nach diesem Wert liegt.
 
 

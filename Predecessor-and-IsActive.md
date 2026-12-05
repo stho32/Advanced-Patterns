@@ -1,8 +1,8 @@
-# Predecessor and IsActive (aka "never update, only save")
+# Predecessor und IsActive (auch „nie aktualisieren, nur speichern“)
 
-Using this pattern you always have a revision history of the entity.
+Mit diesem Pattern hast du immer eine Revisionshistorie der Entität.
 
-## table structure
+## Tabellenstruktur
 
 ```sql
 CREATE TABLE Entity (
@@ -14,9 +14,9 @@ CREATE TABLE Entity (
 )
 ```
 
-When saving set the predecessor to the record of the last version and set the last versions IsActive-flag to 0.
-This way you have always a clean list of everything that is "cool now". 
+Beim Speichern setzt du den Predecessor auf den Datensatz der letzten Version und das IsActive-Flag der letzten Version auf 0.
+So hast du immer eine saubere Liste von allem, was „jetzt gilt“.
 
-If you add a timestamp and maybe a reference to the employee that has written the data record to the database you have a complete history of what was 
-changed by whom and when which gives you the opportunity of being very accurate when you are playing detective or suddenly need to create
-a statistic of some sort that reaches back a few years.
+Wenn du einen Zeitstempel und vielleicht eine Referenz auf den Mitarbeiter hinzufügst, der den Datensatz in die Datenbank geschrieben hat, hast du eine vollständige Historie darüber,
+was von wem und wann geändert wurde. Das gibt dir die Möglichkeit, sehr genau zu sein, wenn du Detektiv spielst oder plötzlich
+eine Statistik erstellen musst, die ein paar Jahre zurückreicht.

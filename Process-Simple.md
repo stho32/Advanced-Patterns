@@ -1,10 +1,10 @@
-# Simple linear process
+# Einfacher linearer Prozess
 
-Within a simple linear process states are all tracked within the row of a table, each table row representing one process.
-Each state is at least a datetime field with a time stamp that is either NULL (state not reached yet) or a time stamp of the time, when the state was reached.
-Fields that are needed to be filled with additional information are simply added to the table as well.
+In einem einfachen linearen Prozess werden alle Zustände in der Zeile einer Tabelle nachgehalten, wobei jede Tabellenzeile einen Prozess darstellt.
+Jeder Zustand ist mindestens ein Datetime-Feld mit einem Zeitstempel, der entweder NULL ist (Zustand noch nicht erreicht) oder den Zeitpunkt enthält, zu dem der Zustand erreicht wurde.
+Felder, die mit zusätzlichen Informationen gefüllt werden müssen, kommen einfach ebenfalls in die Tabelle.
 
-## base sql structure
+## SQL-Basisstruktur
 
 ```sql
 CREATE TABLE HaveLunch (
@@ -26,21 +26,21 @@ CREATE TABLE HaveLunch (
 )
 ```
 
-## Q&A
+## Fragen und Antworten
 
-### What is the current state?
+### Was ist der aktuelle Zustand?
 
-The current state is the one whose DATETIME Time stamp is NULL.
+Der aktuelle Zustand ist der, dessen DATETIME-Zeitstempel NULL ist.
 
-### When is the process complete?
+### Wann ist der Prozess abgeschlossen?
 
-When all states have time stamps that are not NULL. 
-To be explicit you might add an "isComplete" Flag.
+Wenn alle Zustände Zeitstempel haben, die nicht NULL sind.
+Um es ausdrücklich zu machen, kannst du ein „isComplete“-Flag hinzufügen.
 
-### Can I reset the state to something else?
+### Kann ich den Zustand auf etwas anderes zurücksetzen?
 
-Sure. Set all values including the time stamps of the states you want to reset to NULL.
+Klar. Setze alle Werte einschließlich der Zeitstempel der Zustände, die du zurücksetzen willst, auf NULL.
 
-### Can I jump around and repeat certain steps.
+### Kann ich herumspringen und bestimmte Schritte wiederholen?
 
-Well, no. The model is to simple.
+Nun, nein. Dafür ist das Modell zu einfach.

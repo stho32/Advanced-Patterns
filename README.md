@@ -1,40 +1,39 @@
 # Advanced-Patterns
-Notes on Advanced Software Design Patterns for database based multi tier applications in C#
+Notizen zu fortgeschrittenen Software-Design-Patterns für datenbankbasierte Mehrschicht-Anwendungen in C#
 
-These are my notes on more advanced patterns in my software development practice.
-No, I am not talking Adapter, Singleton or Factory. 
-I talk about design patterns and how I have learned to use them in T-SQL and C# to get a flexible system that can be extended.
+Das sind meine Notizen zu fortgeschritteneren Patterns aus meiner Praxis in der Softwareentwicklung.
+Nein, ich rede nicht von Adapter, Singleton oder Factory.
+Ich rede von Design-Patterns und davon, wie ich gelernt habe, sie in T-SQL und C# einzusetzen, um ein flexibles System zu bekommen, das sich erweitern lässt.
 
-## general
+## Allgemein
 
 - [IsActive-Flag](IsActive.md)
-- [Predecessor and IsActive](Predecessor-and-IsActive.md)
+- [Predecessor und IsActive](Predecessor-and-IsActive.md)
 
-## data
+## Daten
 
-- [Entity](Entity.md)
+- [Entität](Entity.md)
 - [Enumeration](Enumeration.md)
-- [Reference table](Reference-Table.md)
+- [Referenztabelle](Reference-Table.md)
 
-## special data
+## Spezielle Daten
 
-- [Entities which replace each other in/around their validity period](Entity-with-validity-period-one-active.md)
-- [Entities with validity period that can exist in parallel](Entity-with-validity-period-that-can-exist-in-parallel.md)
+- [Entitäten, die einander in/um ihren Gültigkeitszeitraum ablösen](Entity-with-validity-period-one-active.md)
+- [Entitäten mit Gültigkeitszeitraum, die parallel existieren können](Entity-with-validity-period-that-can-exist-in-parallel.md)
 
-## representing processes
+## Prozesse abbilden
 
-- [Simple linear process](Process-Simple.md)
-- [Flexible/Complex process](Process-Complex.md)
-- [Flexible/Complex process that is versioned](Process-Complex-Versioned.md)
+- [Einfacher linearer Prozess](Process-Simple.md)
+- [Flexibler/komplexer Prozess](Process-Complex.md)
+- [Flexibler/komplexer Prozess mit Versionierung](Process-Complex-Versioned.md)
 
 
-## App-Architectures 
+## App-Architekturen
 
-- [ ] Console Apps
+- [ ] Konsolen-Apps
   - [ ] Background-Worker-App
   - [ ] CLI-App
 - [ ] WebApi
 - [ ] WebApplication (WebForms)
 - [ ] WebApplication (MVC)
-- [ ] Environment-Factory -> gives access to logging and configuration. Is controlled by a central authority to centralize both aspects.
-
+- [ ] Environment-Factory -> gibt Zugriff auf Logging und Konfiguration. Wird von einer zentralen Instanz gesteuert, um beide Aspekte zu zentralisieren.
