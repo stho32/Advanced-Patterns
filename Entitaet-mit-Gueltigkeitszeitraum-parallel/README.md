@@ -30,15 +30,16 @@ RETURNS @Ergebnis TABLE (
 )
 AS
 BEGIN
-  /*
-    Das ist eine Liste der aktiven Teams zu einem bestimmten Zeitpunkt
-  */
-  SELECT Id, Name, GueltigVon, GueltigBis, IstAktiv
-    FROM Team
-   WHERE IstAktiv = 1
-     AND @Zeitpunkt BETWEEN GueltigVon AND ISNULL(GueltigBis, @Zeitpunkt)
+    /*
+      Das ist eine Liste der aktiven Teams zu einem bestimmten Zeitpunkt
+    */
+    INSERT INTO @Ergebnis (Id, [Name], GueltigVon, GueltigBis, IstAktiv)
+    SELECT Id, [Name], GueltigVon, GueltigBis, IstAktiv
+      FROM Team
+     WHERE IstAktiv = 1
+       AND @Zeitpunkt BETWEEN GueltigVon AND ISNULL(GueltigBis, @Zeitpunkt);
 
-  RETURN
+    RETURN;
 END
 ```
 

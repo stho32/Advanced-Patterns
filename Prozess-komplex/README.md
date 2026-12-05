@@ -66,7 +66,7 @@ CREATE TABLE KomplexesMittagessenProzessProtokoll (
   
   ...Zusätzliche Daten...
   
-  SchrittAusgefuehrtVon INT NOT NULL REFERENCE ...,
+  SchrittAusgefuehrtVon INT NOT NULL REFERENCES ...,
   IstAktiv BIT NOT NULL DEFAULT 1
 )
 ```
