@@ -1,6 +1,6 @@
-# Enumeration
+# Aufzählungstabelle
 
-Eine Enumeration ist eine spezialisierte Entität, die eine Liste von Zuständen oder Werten darstellt, von denen je referenzierender Entität oder Referenztabelle einer ausgewählt werden kann.
+Eine Aufzählungstabelle ist eine spezialisierte Entität, die eine Liste von Zuständen oder Werten darstellt, von denen je referenzierender Entität oder Referenztabelle einer ausgewählt werden kann.
 
 Indem du eine eigene Tabelle statt Flags innerhalb einer Entität verwendest, sagst du klar: Das ist eine Auswahl, du wählst *einen* Wert.
 Hinzu kommt, dass mit der Zeit Leute vorbeikommen und Eigenschaften ergänzen wollen, zum Beispiel, dass bestimmte Zustände durch ein Bild dargestellt werden.

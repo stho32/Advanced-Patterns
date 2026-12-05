@@ -13,7 +13,7 @@ Ich rede von Design-Patterns und davon, wie ich gelernt habe, sie in T-SQL und C
 ## Daten
 
 - [Entität](Entity/README.md)
-- [Enumeration](Enumeration/README.md)
+- [Aufzählungstabelle](Aufzaehlungstabelle/README.md)
 - [Referenztabelle](Reference-Table/README.md)
 
 ## Spezielle Daten

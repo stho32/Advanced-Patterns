@@ -20,7 +20,7 @@ CREATE TABLE HaveComplexLunchProcess (
 )
 
 /*
-  Das ist eine Tabelle, die als Enumeration beginnt, aber wachsen kann,
+  Das ist eine Tabelle, die als Aufzählungstabelle beginnt, aber wachsen kann,
   und die möglichen Zustände des Workflows beschreibt.
 */
 CREATE TABLE HaveComplexLunchProcessState (
