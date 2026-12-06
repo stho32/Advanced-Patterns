@@ -24,6 +24,7 @@ Ich rede von Design-Patterns und davon, wie ich gelernt habe, sie in T-SQL und C
 ## Oberflächen und Zustand
 
 - [Nachlesen: der letzte Stand gewinnt (Latest wins)](Nachlesen-Latest-wins/README.md) — asynchrone Lesungen, Strom neben Abruf, Rückgängig aus der Historie
+- [Optimistische Schreibreihe mit Absicht (Intent, not preview)](Schreibreihe-mit-Absicht/README.md) — sofort angezeigte Züge in einer Sendereihe, Fremdstände während des Wartens, Gestenschutz
 
 ## Prozesse abbilden
 
