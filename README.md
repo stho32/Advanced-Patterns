@@ -28,6 +28,7 @@ Ich rede von Design-Patterns und davon, wie ich gelernt habe, sie in T-SQL und C
 - [Fokusführung im neu gezeichneten DOM (Focus continuity)](Fokusfuehrung-im-DOM/README.md) — Fokus nie auf BODY: Sendesperre ohne `disabled`, Fokus nach dem Neuzeichnen wiederherstellen und sichtbar machen, gehaltene Tasten, Statusregionen im Zugänglichkeitsbaum
 - [Abweisen vor dem Lesen, Recht je Zugang (Deny before read)](Abweisen-vor-dem-Lesen/README.md) — Reihenfolge Ausweis → Zugang → Form → erst dann Daten, Recht = Rolle ∧ Zugangsweg, byte-gleiche 404, zwei Antworttypen statt `null`, Protokoll ohne Inhalt
 - [Ehrliche Tests auf geteilten Ressourcen (Honest tests on shared resources)](Ehrliche-Tests-auf-geteilten-Ressourcen/README.md) — Endzustand statt Zwischenstand, Port-Reservierung bis Testende (nie `bind(0)`), Messen am Ereignis mit Positivkontrolle, wirksame Laufzeitliste statt Quelltext, Werte statt Rohtext, relative statt absolute Zahlen, keine stillen Vorgabewerte, gesteuerte Überlappung, Mutanten als Beweis
+- [Atomar prüfen und schreiben in der Datenbank (Atomic check-and-write)](Atomar-Pruefen-und-Schreiben/README.md) — Bedingung in die Anweisung (bedingtes `UPDATE … AND Version`, Zeilenzahl, `OUTPUT`), Schlüssel statt Existenzprüfung (2627/2601 mit Namen), Sperre vor der Lesung auch unter Zeilenversionierung, Menge mit Sicherungspunkt, feste Sperrfolge, Aufräumen idempotent
 
 ## Prozesse abbilden
 
