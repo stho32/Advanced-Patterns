@@ -21,6 +21,10 @@ Ich rede von Design-Patterns und davon, wie ich gelernt habe, sie in T-SQL und C
 - [Entitäten, die einander in/um ihren Gültigkeitszeitraum ablösen](Entitaet-mit-Gueltigkeitszeitraum-eine-aktiv/README.md)
 - [Entitäten mit Gültigkeitszeitraum, die parallel existieren können](Entitaet-mit-Gueltigkeitszeitraum-parallel/README.md)
 
+## Oberflächen und Zustand
+
+- [Nachlesen: der letzte Stand gewinnt (Latest wins)](Nachlesen-Latest-wins/README.md) — asynchrone Lesungen, Strom neben Abruf, Rückgängig aus der Historie
+
 ## Prozesse abbilden
 
 - [Einfacher linearer Prozess](Prozess-einfach/README.md)
