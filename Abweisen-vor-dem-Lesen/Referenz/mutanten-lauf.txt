@@ -1,0 +1,24 @@
+referenz (erwartet: grün)
+# pass 24
+# fail 0
+naiv (erwartet: rot)
+# pass 5
+# fail 19
+mutant keinAbweisenVorLesen -> rot: A3 A4 A5 A7 
+mutant koerperVorForm -> rot: A4 
+mutant deleteLiestKoerper -> rot: A6 
+mutant rechtNurRolle -> rot: B1 B3 
+mutant zugangVorgabeSitzung -> rot: B2 
+mutant sucheMitAnmeldename -> rot: B4 
+mutant nullFelder -> rot: B3 
+mutant existenzOrakel -> rot: B5 C1 D1 
+mutant konfliktVorKennung -> rot: C4 
+mutant kennungVorRecht -> rot: C2 
+mutant anlageSperreFremderVerlauf -> rot: C5 
+mutant pruefungVorDerSperre -> rot: D1 
+mutant protokollMitText -> rot: E1 
+mutant routeOhneVorgabeOffen -> rot: A11 
+mutant filterUnbekanntLiefertAlle -> rot: A7 
+mutant ausweisRueckfallCookie -> rot: A8 
+mutant abweisungSchreibt -> rot: A10 C2 
+mutant versionLax -> rot: A3 A10 
