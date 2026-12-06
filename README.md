@@ -25,6 +25,7 @@ Ich rede von Design-Patterns und davon, wie ich gelernt habe, sie in T-SQL und C
 
 - [Nachlesen: der letzte Stand gewinnt (Latest wins)](Nachlesen-Latest-wins/README.md) — asynchrone Lesungen, Strom neben Abruf, Rückgängig aus der Historie
 - [Optimistische Schreibreihe mit Absicht (Intent, not preview)](Schreibreihe-mit-Absicht/README.md) — sofort angezeigte Züge in einer Sendereihe, Fremdstände während des Wartens, Gestenschutz
+- [Fokusführung im neu gezeichneten DOM (Focus continuity)](Fokusfuehrung-im-DOM/README.md) — Fokus nie auf BODY: Sendesperre ohne `disabled`, Fokus nach dem Neuzeichnen wiederherstellen und sichtbar machen, gehaltene Tasten, Statusregionen im Zugänglichkeitsbaum
 
 ## Prozesse abbilden
 

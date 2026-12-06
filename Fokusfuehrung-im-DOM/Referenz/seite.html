@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fokusführung — Probeseite</title>
+<style>
+  :root { --leiste: 48px; }
+  html, body { margin: 0; }
+  .nur-screen { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  /* Sicht „Liste“: scrollender Bereich mit haftender Leiste. scroll-padding hält die Leiste frei, scroll-margin den Fokusring. */
+  .rolle { height: 100vh; overflow: auto; scroll-padding-top: var(--leiste); }
+  .leiste { position: sticky; top: 0; z-index: 2; height: var(--leiste); background: #ccd; }
+  ul.zeilen { list-style: none; margin: 0; padding: 0 8px; }
+  ul.zeilen li { display: flex; gap: 8px; padding: 4px 0; }
+  .kaestchen { flex: none; width: 40px; height: 40px; scroll-margin: 4px; }
+  .text { word-break: break-all; }
+  /* Spaltenköpfe: auf schmalen Schirmen nur optisch weg (nicht display:none), sie bleiben im Zugänglichkeitsbaum. */
+  @media (max-width: 600px) { table.uebersicht thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); } }
+  /* Mutanten-Schalter (nur von der Probe gesetzt) */
+  html.ohne-scrollpadding .rolle { scroll-padding-top: 0; }
+  html.ohne-scrollpadding .kaestchen { scroll-margin: 0; }
+  html.region-versteckt #status:empty { display: none; }
+  html.kopf-weg table.uebersicht thead { display: none; }
+</style>
+</head>
+<body>
+<p id="status" role="status" class="nur-screen"></p>
+
+<section data-ansicht="maske" hidden>
+  <h1>Neue Aufgabe</h1>
+  <form id="maske">
+    <label>Titel <input id="titel" name="titel" value="Beispiel"></label>
+    <button id="senden" type="submit">Senden</button>
+    <div id="fehler" role="alert" hidden>
+      <span>Senden fehlgeschlagen.</span> <button id="erneut" type="submit">Erneut versuchen</button>
+    </div>
+  </form>
+  <table class="uebersicht">
+    <thead><tr><th>Name</th><th>Art</th><th>Anmeldung</th></tr></thead>
+    <tbody><tr><td>Alex</td><td>Mensch</td><td>mit</td></tr></tbody>
+  </table>
+</section>
+
+<section data-ansicht="ziel" hidden>
+  <h2 id="ziel-titel" tabindex="-1" data-ansichtsfokus>Aufgabe angelegt</h2>
+</section>
+
+<section data-ansicht="liste" hidden>
+  <div class="rolle" id="rolle">
+    <div class="leiste">Reiterleiste</div>
+    <ul class="zeilen" id="zeilen"></ul>
+    <div id="fuss"></div>
+  </div>
+</section>
+
+<section data-ansicht="dialog" hidden>
+  <button id="oeffne" type="button">Zuständige wählen</button>
+  <dialog id="dlg">
+    <form id="dform">
+      <label>Person <input id="zustaendig" role="combobox" aria-expanded="false" aria-controls="treffer" autocomplete="off"></label>
+      <ul id="treffer" role="listbox" hidden></ul>
+      <label>Notiz <textarea id="notiz"></textarea></label>
+      <button id="anlegen" type="submit">Anlegen</button>
+    </form>
+  </dialog>
+</section>
+
+<script src="/fokusfuehrung.js"></script>
+<script src="/app.js"></script>
+</body>
+</html>

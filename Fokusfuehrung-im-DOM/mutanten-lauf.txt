@@ -1,0 +1,22 @@
+referenz (erwartet: grün)
+# pass 14
+# fail 0
+naiv (erwartet: rot)
+# pass 2
+# fail 12
+mutant nativDisabled -> rot: S1 S3 B1 
+mutant keineSendewache -> rot: S1 S2 S3 
+mutant tabFrei -> rot: S1 S3 
+mutant erneutBlendetAus -> rot: S3 
+mutant keinAnsichtsfokus -> rot: S4 
+mutant keineFokusrettung -> rot: N1 N2 V1 V2 V3 
+mutant keinFokusfallback -> rot: N2 V1 V2 V3 
+mutant keinScrollSichtbar -> rot: V1 V2 
+mutant ohneScrollPadding -> rot: V1 
+mutant scrollImmer -> rot: V3 
+mutant tasteNichtVerbraucht -> rot: T1 T2 
+mutant verbrauchtNieZurueck -> rot: T3 
+mutant zwischentasteSetztZurueck -> rot: T1 
+mutant regionVersteckt -> rot: B1 
+mutant regionSpaeter -> rot: B1 
+mutant kopfAusgeblendet -> rot: B2 
