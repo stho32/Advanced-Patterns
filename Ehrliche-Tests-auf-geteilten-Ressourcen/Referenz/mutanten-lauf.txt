@@ -1,0 +1,26 @@
+referenz Lauf 1 (erwartet: grün): # pass 32 # fail 0 
+referenz Lauf 2 (erwartet: grün): # pass 32 # fail 0 
+referenz Lauf 3 (erwartet: grün): # pass 32 # fail 0 
+naiv MUT=alle (erwartet: rot): # pass 14 # fail 18 
+naiv rot: E1b E2a E2b E2d E2e E3a E3c E4d E4e E4f E5a E5c E5d E6b E7a E8a E8b E8c 
+mutant nichtIdempotent -> rot: E1b 
+mutant alleFehlerSchlucken -> rot: E1c 
+mutant endkontrolleLeer -> rot: E1d 
+mutant verbotenErlaubt -> rot: E2a 
+mutant bind0 -> rot: E2a E2b E2d E2e 
+mutant bereichUeberlappungIgnorieren -> rot: E2c 
+mutant keineSperre -> rot: E2d 
+mutant freigabeVorNeustart -> rot: E2d 
+mutant totSperreBlockiert -> rot: E2e 
+mutant zaehlerAmCache -> rot: E3a E3b 
+mutant ohnePositivkontrolle -> rot: E3c 
+mutant liestQuelltext -> rot: E4d E4e E4f 
+mutant rohtext -> rot: E5a E5c E5d 
+mutant nurEinPfad -> rot: E5b E5c 
+mutant nurGanzerWert -> rot: E5c 
+mutant absoluteZahl -> rot: E6b 
+mutant rueckfuellungFehlt -> rot: E6a 
+mutant ausgangVorgabe -> rot: E7a 
+mutant direktKuerzbar -> rot: E7b 
+mutant festePause -> rot: E8a E8b 
+mutant ohneVormerken -> rot: E8c 

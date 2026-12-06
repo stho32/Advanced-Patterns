@@ -27,6 +27,7 @@ Ich rede von Design-Patterns und davon, wie ich gelernt habe, sie in T-SQL und C
 - [Optimistische Schreibreihe mit Absicht (Intent, not preview)](Schreibreihe-mit-Absicht/README.md) — sofort angezeigte Züge in einer Sendereihe, Fremdstände während des Wartens, Gestenschutz
 - [Fokusführung im neu gezeichneten DOM (Focus continuity)](Fokusfuehrung-im-DOM/README.md) — Fokus nie auf BODY: Sendesperre ohne `disabled`, Fokus nach dem Neuzeichnen wiederherstellen und sichtbar machen, gehaltene Tasten, Statusregionen im Zugänglichkeitsbaum
 - [Abweisen vor dem Lesen, Recht je Zugang (Deny before read)](Abweisen-vor-dem-Lesen/README.md) — Reihenfolge Ausweis → Zugang → Form → erst dann Daten, Recht = Rolle ∧ Zugangsweg, byte-gleiche 404, zwei Antworttypen statt `null`, Protokoll ohne Inhalt
+- [Ehrliche Tests auf geteilten Ressourcen (Honest tests on shared resources)](Ehrliche-Tests-auf-geteilten-Ressourcen/README.md) — Endzustand statt Zwischenstand, Port-Reservierung bis Testende (nie `bind(0)`), Messen am Ereignis mit Positivkontrolle, wirksame Laufzeitliste statt Quelltext, Werte statt Rohtext, relative statt absolute Zahlen, keine stillen Vorgabewerte, gesteuerte Überlappung, Mutanten als Beweis
 
 ## Prozesse abbilden
 
